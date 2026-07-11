@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dispatch — Social Feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- TOP NAV -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1 class="wordmark">Dispatch<span class="wordmark-dot">.</span></h1>
+    <p class="tagline">social feed</p>
+    <nav id="authNav" class="auth-nav"></nav>
+  </div>
+</header>
+
+<main id="app" class="app">
+
+  <!-- ===== AUTH VIEW (Login / Register) ===== -->
+  <section id="authView" class="view auth-view hidden">
+    <div class="auth-card">
+
+      <div style="text-align:center; margin-bottom:28px;">
+        <div style="font-size:44px; margin-bottom:12px;">👋</div>
+        <h2 class="auth-card-title">Welcome to Dispatch</h2>
+        <p class="auth-card-sub">Share your thoughts with the world</p>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" data-tab="login">🔑 Sign In</button>
+        <button class="tab-btn" data-tab="register">✨ New Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="form">
+        <label>Username or Email
+          <input type="text" id="loginUsername" required autocomplete="username" placeholder="Enter your username or email">
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter your password">
+        </label>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary" style="margin-top:4px;">Sign In →</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="form hidden">
+        <label>Username
+          <input type="text" id="regUsername" required minlength="2" maxlength="24" placeholder="Choose a username (e.g. ali123)">
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" required placeholder="your@email.com">
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+        </label>
+        <label>Bio <span class="optional">(optional)</span>
+          <input type="text" id="regBio" maxlength="140" placeholder="Tell us a little about yourself...">
+        </label>
+        <p class="form-error" id="registerError"></p>
+        <button type="submit" class="btn btn-primary" style="margin-top:4px;">Create Account →</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- ===== FEED VIEW (Main App) ===== -->
+  <section id="feedView" class="view feed-view hidden">
+    <div class="layout">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="card profile-card" id="miniProfile"></div>
+        <nav class="side-nav">
+          <button class="side-link active" data-view="feed">🏠 &nbsp;Home Feed</button>
+          <button class="side-link" data-view="me">👤 &nbsp;My Profile</button>
+        </nav>
+      </aside>
+
+      <!-- MAIN FEED COLUMN -->
+      <div class="feed-col">
+
+        <!-- Composer -->
+        <div class="card composer">
+          <textarea id="postContent" maxlength="500" rows="3" placeholder="What's on your mind? Share something..."></textarea>
+          <div class="composer-row">
+            <span id="charCount" class="char-count">500 characters left</span>
+            <button id="postBtn" class="btn btn-primary btn-sm">Post ✉️</button>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div id="feedEmpty" class="empty-state hidden">
+          <p>No posts yet. Be the first to share something! 🎉</p>
+        </div>
+
+        <!-- Post list -->
+        <div id="postList" class="post-list"></div>
+      </div>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="sidebar right-rail">
+        <div class="card">
+          <h3 class="rail-title">🔍 Find Someone</h3>
+          <form id="findUserForm" class="find-form">
+            <input type="text" id="findUserInput" placeholder="Enter username...">
+            <button class="btn btn-ghost btn-sm" type="submit">Go</button>
+          </form>
+          <p class="rail-hint" id="findUserError"></p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ===== PROFILE VIEW ===== -->
+  <section id="profileView" class="view profile-view hidden">
+    <div class="layout">
+      <div class="feed-col wide">
+        <button id="backToFeed" class="btn btn-ghost btn-sm back-btn">← Back to Feed</button>
+        <div class="card profile-header" id="profileHeader"></div>
+        <div id="profileEmpty" class="empty-state hidden">
+          <p>This user hasn't posted anything yet.</p>
+        </div>
+        <div id="profilePostList" class="post-list"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- COMMENT DRAWER (Side Panel) -->
+<div id="commentDrawer" class="drawer hidden">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-header">
+      <h3>💬 Comments</h3>
+      <button id="closeDrawer" class="btn-icon">✕</button>
+    </div>
+    <div id="commentList" class="comment-list"></div>
+    <form id="commentForm" class="comment-form">
+      <input type="text" id="commentInput" maxlength="300" placeholder="Write a comment...">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
