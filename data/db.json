@@ -80,6 +80,15 @@
       "bio": "🌸 Data Science student | Python lover | Islamabad",
       "avatarColor": "#d946ef",
       "createdAt": "2026-07-10T09:39:21.911Z"
+    },
+    {
+      "id": "69b5e92a-2ce7-48c7-b68b-a06d91a5e36d",
+      "username": "alice",
+      "email": "alice@example.com",
+      "passwordHash": "$2a$10$mzQ36q3T3voVn4hNIfgeuO4zWAT0L5NGK4VH6jWENgUz1h1aFwOem",
+      "bio": "I am Alice.",
+      "avatarColor": "#d9d2ee",
+      "createdAt": "2026-07-19T13:28:08.942Z"
     }
   ],
   "posts": [
